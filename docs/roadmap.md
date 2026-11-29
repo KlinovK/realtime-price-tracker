@@ -1,6 +1,6 @@
 # CoinInsight roadmap
 
-This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Foundational documentation is established. M00–M27: 0/28 complete; spikes: 0/6; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation or feasibility result is claimed.
+This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Foundational documentation is established. M00 is in progress; M01–M27 are not started. M00–M27: 0/28 complete; spikes: 0/6; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation or feasibility result is claimed.
 
 ## Development strategy (DS-01–03)
 
@@ -12,11 +12,11 @@ Build foundation first, prove risky assumptions before dependent commitments, us
 
 ## Milestones M00–M27
 
-Every row below is **NOT STARTED**. The approved source combines scope/deliverable/acceptance and dependency/evidence prose; both fields are retained here with named gate/checkpoint references. A stage is not passed by documentation.
+M00 is **IN PROGRESS**; M01–M27 are **NOT STARTED**. The approved source combines scope/deliverable/acceptance and dependency/evidence prose; both fields are retained here with named gate/checkpoint references. A stage is not passed by documentation.
 
 ### M00 — Repository Integration & Engineering Toolchain
 
-- **Priority:** P0. **Status:** NOT STARTED.
+- **Priority:** P0. **Status:** IN PROGRESS.
 - **Objective and scope:** Establish the ED-01-R1 risk-based integration workflow and reproducible essential tools. Excludes product code and speculative advanced gates. Deliver a workflow plan, pinned toolchain policy, lint/format/warning/coverage prototypes.
 - **Deliverable and acceptance:** Deliver a reproducible essential toolchain and demonstrate the approved low-, medium- and high-risk integration paths with applicable verification and local/CI tool versions.
 - **Dependencies and required evidence:** No product dependency. QG-01, QG-02 start, QG-05. Evidence: documented risk classification and authorized Git operations, representative PR/CI evidence where required, tool versions and reproducible local/CI results. GitHub protection configuration is optional.
