@@ -1,6 +1,6 @@
 # CoinInsight roadmap
 
-This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Foundational documentation is established. M00 is in progress; M01–M27 are not started. M00–M27: 0/28 complete; spikes: 0/6; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation or feasibility result is claimed.
+This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Owner-approved ED-02 stages engineering foundation acceptance while preserving open gate obligations. M00 is done, M01 is ready, and M02–M27 are not started. M00–M27: 1/28 complete; spikes: 0/6; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation or feasibility result is claimed.
 
 ## Development strategy (DS-01–03)
 
@@ -12,22 +12,22 @@ Build foundation first, prove risky assumptions before dependent commitments, us
 
 ## Milestones M00–M27
 
-M00 is **IN PROGRESS**; M01–M27 are **NOT STARTED**. The approved source combines scope/deliverable/acceptance and dependency/evidence prose; both fields are retained here with named gate/checkpoint references. A stage is not passed by documentation.
+M00 is **DONE**; M01 is **READY** but unexecuted; M02–M27 are **NOT STARTED**. The approved source combines scope/deliverable/acceptance and dependency/evidence prose; both fields are retained here with named gate/checkpoint references. A stage is not passed by documentation.
 
 ### M00 — Repository Integration & Engineering Toolchain
 
-- **Priority:** P0. **Status:** IN PROGRESS.
+- **Priority:** P0. **Status:** DONE under ED-02; QG-01, QG-02 and QG-05 remain OPEN.
 - **Objective and scope:** Establish the ED-01-R1 risk-based integration workflow and reproducible essential tools. Excludes product code and speculative advanced gates. Deliver a workflow plan, pinned toolchain policy, lint/format/warning/coverage prototypes.
-- **Deliverable and acceptance:** Deliver a reproducible essential toolchain and demonstrate the approved low-, medium- and high-risk integration paths with applicable verification and local/CI tool versions.
-- **Dependencies and required evidence:** No product dependency. QG-01, QG-02 start, QG-05. Evidence: documented risk classification and authorized Git operations, representative PR/CI evidence where required, tool versions and reproducible local/CI results. GitHub protection configuration is optional.
+- **Deliverable and acceptance:** Verify a reproducible essential toolchain, locked dependencies, Swift strict concurrency, lint/format enforcement, warnings-as-errors, automated tests, coverage collection and failure validation, CI security hardening, a representative medium-risk integration, documented limitations and essential M01 prerequisites. ED-02 assigns remaining QG-01/02/05 evidence to later work; their open status is not a pass.
+- **Dependencies and required evidence:** No product dependency. M00-01–06 local and PR/main CI evidence verifies tool versions, authorized medium-risk integration, 77 passing tests and coverage infrastructure. GitHub protection is optional. The [ED-02 deferral register](#ed-02--staged-engineering-foundation-acceptance) owns the remaining gate timing.
 - **Applicable gates:** QG-01, QG-02, QG-05. **Checkpoint/release relationship:** CP-01.
 
 ### M01 — Architecture Feasibility
 
-- **Priority:** P0. **Status:** NOT STARTED.
+- **Priority:** P0. **Status:** READY; spikes unexecuted.
 - **Objective and scope:** Run bounded SP-01–06, record pass/fail and implications. Excludes production feature implementation. Deliver architecture feasibility record.
 - **Deliverable and acceptance:** Record bounded SP-01–06 pass/fail evidence and implications; do not mistake prototypes for production acceptance.
-- **Dependencies and required evidence:** M00 essential CI path; TG-01, TG-03/04 early, TG-05 early, TG-06 early. Evidence is compiling experiments, controlled store tests and documented provider contracts—not production acceptance.
+- **Dependencies and required evidence:** M00 DONE under ED-02 and its essential CI path; TG-01, TG-03/04 early, TG-05 early, TG-06 early. Evidence is compiling experiments, controlled store tests and documented provider contracts—not production acceptance.
 - **Applicable gates:** TG-01, TG-03, TG-04, TG-05, TG-06. **Checkpoint/release relationship:** CP-01.
 
 ### M02 — TCA & SPM Foundation
@@ -35,8 +35,8 @@ M00 is **IN PROGRESS**; M01–M27 are **NOT STARTED**. The approved source combi
 - **Priority:** P0. **Status:** NOT STARTED.
 - **Objective and scope:** Establish compiling local graph and one end-to-end walking skeleton through SwiftUI → TCA → application service → repository contract → SwiftData → Sendable domain data → TCA → SwiftUI. Preserve the working app during migration. Excludes full financial schema and wholesale feature rewrite.
 - **Deliverable and acceptance:** Compile the walking skeleton; pass representative TestStore and repository integration tests plus green CI and early device smoke.
-- **Dependencies and required evidence:** M01 TG-01 feasibility, SP-02; TG-02, QG-02, initial TG-10 device smoke; CP-01. Evidence: compile, representative TestStore, integration test and green CI.
-- **Applicable gates:** TG-01, TG-02, QG-02, TG-10. **Checkpoint/release relationship:** CP-01.
+- **Dependencies and required evidence:** M01 TG-01 feasibility and SP-02; TG-02, M02-stage QG-02 coverage scope/initial enforcement and initial TG-10 device smoke. M02 produces CP-01 evidence; CP-01 is not an M02 entry prerequisite. Evidence: compile, representative TestStore, integration test and green CI.
+- **Applicable gates:** TG-01, TG-02, QG-02, QG-05 and TG-10 at their applicable stages. **Checkpoint/release relationship:** CP-01.
 
 ### M03 — Financial Domain Foundation
 
@@ -337,6 +337,23 @@ All are **OPEN** and activate with their named milestones. ED-01-R1 makes GitHub
 | QG-03 Accessibility & Localization, M09–20 | Basic Accessibility and English-first String Catalog/locale checks enter with features; manual device/assistive-tech report and UI/resource tests close gate. | Missing essential chart alternative, clipped critical value, unlabeled state, resource/locale regression. | OPEN |
 | QG-04 Privacy & Release Compliance, M05–22 | Threat model, provider terms, file/backup protection, secret/dependency review, privacy manifest/disclosure and static AI Demo Mode suitability record. | Provider terms, data flow, dependency, release territory or App Review requirement changes. | OPEN |
 | QG-05 Engineering Toolchain, M00 | Pin and verify essential SwiftLint/SwiftFormat, warnings-as-errors policy, static analysis and architecture checks; classify coverage/sanitizer/mutation feasibility separately so unverified advanced checks do not block unrelated architecture work. | Tool/version drift, false blocking, missing reviewed exception or irreproducible CI. | OPEN |
+
+### ED-02 — Staged Engineering Foundation Acceptance
+
+The owner explicitly approved ED-02 for M00-07 after M00-06 identified unresolved gate timing. A milestone may be DONE when its own approved completion requirements are verified and remaining gate requirements are assigned to later work. An open gate is never treated as passed; each gate retains the acceptance text above and must pass before its actual dependent checkpoint or release. M00's essential foundation is complete, while QG-01, QG-02 and QG-05 stay OPEN.
+
+| Preserved obligation | Assigned resolution point |
+| --- | --- |
+| QG-01 representative low-risk and high-risk integration paths | First genuine task of each risk class; apply its actual checks, independent review and PR/CI requirements. Do not manufacture a change. |
+| QG-05 target SPM architecture verification | M02, after real targets exist; prove invalid import/cycle fixtures fail before treating the check as effective. |
+| QG-02 coverage scope and missing-file reassessment | M02 module graph and toolchain-aware review; do not claim comprehensive coverage from current instrumented-line totals. |
+| QG-02 initial numerical enforcement | M02, after evidence-based floor selection and applicable owner approval; keep current CI percentage non-blocking until then. |
+| Financial Domain, arithmetic and calculator coverage targets | M03 executable modules and critical arithmetic scenarios. |
+| Persistence coverage target | M04 production persistence paths and file-backed scenarios. |
+| Other approved component coverage targets | Corresponding implementation milestones when executable modules exist. |
+| Final overall project-owned coverage target | Feature Complete / M20. |
+
+The approved numeric targets in the [engineering workflow](ai-workflow.md#coverage-targets) and all critical-scenario requirements remain unchanged. QG-01/05 and a usable QG-02 path remain CP-01 obligations; M02 supplies architecture and coverage evidence toward that checkpoint rather than depending on CP-01 before it starts. Feasibility spikes do not certify production readiness.
 
 ## Product checkpoints CP-01–05
 
