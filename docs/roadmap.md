@@ -1,6 +1,6 @@
 # CoinInsight roadmap
 
-This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Owner-approved ED-02 stages engineering foundation acceptance while preserving open gate obligations. M00 is done, M01 is ready, and M02–M27 are not started. M00–M27: 1/28 complete; spikes: 0/6; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation or feasibility result is claimed.
+This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Owner-approved ED-02 stages engineering foundation acceptance while preserving open gate obligations. M00 is done, M01 is in progress with SP-01 locally verified pending review, and M02–M27 are not started. M00–M27: 1/28 complete; spikes: 0/6 fully reviewed and integrated; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation is claimed.
 
 ## Development strategy (DS-01–03)
 
@@ -12,7 +12,7 @@ Build foundation first, prove risky assumptions before dependent commitments, us
 
 ## Milestones M00–M27
 
-M00 is **DONE**; M01 is **READY** but unexecuted; M02–M27 are **NOT STARTED**. The approved source combines scope/deliverable/acceptance and dependency/evidence prose; both fields are retained here with named gate/checkpoint references. A stage is not passed by documentation.
+M00 is **DONE**; M01 is **IN PROGRESS**; M02–M27 are **NOT STARTED**. The approved source combines scope/deliverable/acceptance and dependency/evidence prose; both fields are retained here with named gate/checkpoint references. A stage is not passed by documentation.
 
 ### M00 — Repository Integration & Engineering Toolchain
 
@@ -24,7 +24,7 @@ M00 is **DONE**; M01 is **READY** but unexecuted; M02–M27 are **NOT STARTED**.
 
 ### M01 — Architecture Feasibility
 
-- **Priority:** P0. **Status:** READY; spikes unexecuted.
+- **Priority:** P0. **Status:** IN PROGRESS; SP-01 locally verified pending review, SP-02–06 unexecuted.
 - **Objective and scope:** Run bounded SP-01–06, record pass/fail and implications. Excludes production feature implementation. Deliver architecture feasibility record.
 - **Deliverable and acceptance:** Record bounded SP-01–06 pass/fail evidence and implications; do not mistake prototypes for production acceptance.
 - **Dependencies and required evidence:** M00 DONE under ED-02 and its essential CI path; TG-01, TG-03/04 early, TG-05 early, TG-06 early. Evidence is compiling experiments, controlled store tests and documented provider contracts—not production acceptance.
@@ -269,13 +269,13 @@ The critical financial path is M03 → M04 → M12 → M13 → M14. M11 market D
 
 ## Technical spikes SP-01–06
 
-All are **PLANNED and unexecuted**. A failed hypothesis blocks dependent production assumptions and requires a scoped decision, not an automatic fallback.
+SP-01 is locally verified pending review and integration; SP-02–06 are **PLANNED and unexecuted**. A failed hypothesis blocks dependent production assumptions and requires a scoped decision, not an automatic fallback.
 
 ### SP-01 — TCA compatibility
 
 - **Hypothesis and scope:** One pinned released TCA version builds with the project’s Xcode/iOS/Swift settings; one representative reducer/TestStore test works.
 - **Measurable acceptance and required evidence:** Clean resolution, compile log, version and test result. Before M02/TG-01.
-- **Dependent decision:** TCA version and M02/TG-01. **Status:** PLANNED; no result. **Failure handling:** mark blocked, preserve the approved scope and return the failed assumption for explicit review.
+- **Dependent decision:** TCA version and M02/TG-01. **Status:** VERIFIED locally with [SP-01 evidence](spikes/SP-01-official-TCA-feasibility.md); separate review and integration pending. This is not a production pin or a TG-01 pass. **Failure handling:** mark blocked, preserve the approved scope and return the failed assumption for explicit review.
 
 ### SP-02 — SPM graph
 
