@@ -15,6 +15,16 @@ Before substantive implementation, read the relevant parts of [README](README.md
 - V1 AI Analysis is static offline Demo Mode; no real LLM, portfolio analysis, personalized advice or AI Chat. Keep excluded features out of scope.
 - Follow applicable acceptance, architecture and [DoD](docs/ai-workflow.md#definition-of-done--dod-0117) rules. Record actual evidence, limitations, required independent review and correct workflow status.
 
+## Local Xcode and simulator resource management
+
+For all AI-assisted local development, testing, debugging, technical spikes and reviews, reuse the existing Xcode installation and installed simulator runtimes. Prefer the currently booted compatible simulator and use only one existing simulator destination per task, selected by explicit UDID. Run local simulator tests serially; for applicable `xcodebuild test` commands use `-parallel-testing-enabled NO` and `-maximum-concurrent-test-simulator-destinations 1`.
+
+Without explicit owner authorization, do not download simulator runtimes, install Xcode platforms, create or clone simulator devices, update or reinstall Xcode, use multiple simulator destinations or parallel simulator testing, delete, erase or reset existing simulators, or automatically provision a missing runtime or device.
+
+Inspect installed devices with `xcrun simctl list devices booted` and `xcrun simctl list devices available`. If none is booted, reuse one compatible installed simulator. If the canonical simulator is unavailable, report the limitation; results from another compatible installed simulator are limited verification, not canonical runtime evidence. If none is compatible, stop the affected verification and report the blocker. Avoid unnecessary boots, redundant builds and repeated tests; report the actual simulator model and runtime used.
+
+This policy applies only to local work. Preserve the approved GitHub Actions environment and canonical CI destination, minimum iOS deployment target, compiler settings, quality gates and release verification. Additional simulator environments for future compatibility testing require explicit owner authorization. Follow [the workflow](docs/ai-workflow.md#local-xcode-verification) for operational guidance.
+
 ## Git and stop conditions
 
 ED-01-R1 supersedes the former mandatory protection and separate routine Git-approval policy. Within an approved task, commit and push after applicable verification; low-risk work may go directly to `main`, medium-risk work uses a branch/PR when justified, and high-risk work requires independent review, a PR and successful applicable CI before merge. A compliant PR may be merged within the approved task without another routine approval. Branch protection is optional. Never force push, rewrite history, bypass failed checks or lose user changes. Destructive data work, security-policy changes, repository administration and App Store publication need explicit authorization. AI review is not human GitHub approval. Stop and report a missing authorization, baseline mismatch, material contradiction, unexpected user change, unresolved high-risk correctness defect or missing required feasibility evidence.

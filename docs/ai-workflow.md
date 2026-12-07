@@ -17,6 +17,12 @@ This document owns process, risk, quality and the approved reconstructed Definit
 
 Classify risk by the highest-risk affected behavior. Financial arithmetic, identity mapping, data integrity, destructive migration, persistence atomicity, concurrency/ordering, security/privacy and release operations are high risk. Medium-risk bounded behavior and high-risk changes require separate review; high-risk architecture choices need developer approval and targeted failure/race evidence. Low-risk documentation still needs authorized scope, traceable evidence and diff review.
 
+### Local Xcode verification
+
+Apply the mandatory [local resource policy](../AGENTS.md#local-xcode-and-simulator-resource-management) to AI-assisted local builds, tests, debugging, technical spikes and reviews. Before simulator verification, run `xcrun simctl list devices booted` and `xcrun simctl list devices available`. Prefer the booted compatible simulator; otherwise choose one compatible installed device. Use its UDID in `-destination 'platform=iOS Simulator,id=<UDID>'`. For applicable local `xcodebuild test` commands, include `-parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1`. The [README shared-scheme command](../README.md#testing-and-ci) supplies the remaining project settings; use the selected UDID and serial-test flags for local execution. The checked-in CI destination and command remain unchanged.
+
+Record the actual simulator model, runtime, UDID, exact command and result. If the canonical iPhone 18 Pro / iOS 27.2 runtime is unavailable, report that limitation and label a compatible installed alternative as limited verification. If no compatible installed simulator exists, stop the affected verification and report the blocker. Reuse valid evidence for the same code and environment where the workflow permits; avoid unnecessary boots, builds and repeated runs. Never provision a missing runtime or device without explicit owner authorization. Preserve minimum-OS, compiler, quality-gate and release requirements.
+
 ## Engineering quality EQ-01–12
 
 - **EQ-01:** EQ-01 Modern iOS First — App and packages. Build/test minimum iOS 26.2 and latest stable supported OS with released, pinned TCA; record Xcode/Swift versions, simulator and physical-device results.
