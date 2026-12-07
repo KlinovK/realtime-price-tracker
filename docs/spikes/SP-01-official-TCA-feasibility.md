@@ -1,6 +1,6 @@
 # SP-01 — Official TCA feasibility evidence
 
-Status: **VERIFIED locally; independent review and integration pending**. Recorded 2026-11-30. This is a feasibility candidate, not an approved production dependency pin or a production migration.
+Status: **DONE** after [independent review](SP-01-independent-review.md), PR #12 integration and successful post-merge CI on 2026-12-07. Original implementation evidence recorded 2026-11-30. This is a feasibility candidate, not an approved production dependency pin or a production migration.
 
 ## Baseline and provenance
 
