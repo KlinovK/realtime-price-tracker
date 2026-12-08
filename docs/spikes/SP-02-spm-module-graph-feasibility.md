@@ -1,6 +1,6 @@
 # SP-02 — SPM module graph feasibility
 
-Status: **VERIFIED locally; independent review and integration pending**. Risk: medium. Baseline: remote `main` `1395d5d1afb1d1f1addee2e9301418c641595528` on 2026-12-07. The [isolated package](../../experiments/sp-02-spm-module-graph/Package.swift) is not part of the production Xcode project. This tests the [candidate boundaries](../../ARCHITECTURE.md#target-architecture-and-sa-decisions); it does not approve their final names or edges.
+Status: **DONE after independent review, PR #13 integration and successful post-merge CI**. Risk: medium. Baseline: remote `main` `1395d5d1afb1d1f1addee2e9301418c641595528` on 2026-12-07. The [isolated package](../../experiments/sp-02-spm-module-graph/Package.swift) is not part of the production Xcode project. This tests the [candidate boundaries](../../ARCHITECTURE.md#target-architecture-and-sa-decisions); it does not approve their final names or edges.
 
 ## Architecture hypothesis and actual graph
 
@@ -29,7 +29,7 @@ The public surface is limited to cross-target values, service contracts/gateway,
 
 [`verify_graph.py`](../../experiments/sp-02-spm-module-graph/verify_graph.py) reads actual `swift package dump-package` metadata and checks the candidate allowed direct edges, source imports, Domain independence, AIAnalysisFeature isolation, and cycles. It has no third-party dependency and is proposed for M02 adaptation only after the graph is approved. [`verify_negative.py`](../../experiments/sp-02-spm-module-graph/verify_negative.py) modifies only disposable copies: a MarketsFeature → Networking edge is rejected by the policy check, and a CIDomain → AppFeature cycle is rejected by SwiftPM `package describe`. The valid package remains unchanged.
 
-The independent SP-02 review found a blocking verifier defect: mandatory checks used Python `assert`, which disappears under `-O` or `PYTHONOPTIMIZE=1`, allowing unconditional PASS messages. The focused F1 correction replaces these with explicit mutation, exit-status and expected-diagnostic checks. The review finding remains historical evidence; the correction awaits independent re-review and PR integration.
+The independent SP-02 review found a blocking verifier defect: mandatory checks used Python `assert`, which disappears under `-O` or `PYTHONOPTIMIZE=1`, allowing unconditional PASS messages. The focused F1 correction replaced these with explicit mutation, exit-status and expected-diagnostic checks; separate re-review verified the correction before PR #13 integration. The review finding remains historical evidence.
 
 SwiftPM detects declared cycles and the compiler catches unresolved imports. The policy script additionally detects direct dependencies outside this candidate allowlist. It does not prove semantic API purity, DTO/model leakage through a permissible target, runtime actor correctness, or final production dependency direction; those require source/API review and M02 invalid fixtures against the approved graph. The test target can import more modules by design and is outside the production-edge allowlist.
 
