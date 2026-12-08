@@ -1,5 +1,6 @@
-import CoinInsightSP03
+@testable import CoinInsightSP03
 import Foundation
+import SwiftData
 import XCTest
 
 final class AtomicStoreTests: XCTestCase {
@@ -69,10 +70,44 @@ final class AtomicStoreTests: XCTestCase {
         } catch is CancellationError {
             XCTAssertEqual(try AtomicStore(container: makeFileContainer(at: url)).read(), baseline)
         }
-        let committed = try store.mutate(.create("bitcoin", 2), afterCommit: {
-            withUnsafeCurrentTask { $0?.cancel() }
-        })
+        let atCommit = Task { @MainActor in
+            try store.mutate(.create("bitcoin", 2), beforeCommit: {
+                withUnsafeCurrentTask { $0?.cancel() }
+            })
+        }
+        do {
+            _ = try await atCommit.value
+            XCTFail("Pre-commit cancellation returned success")
+        } catch is CancellationError {
+            XCTAssertEqual(try AtomicStore(container: makeFileContainer(at: url)).read(), baseline)
+        }
+        let after = Task { @MainActor in
+            try store.mutate(.create("bitcoin", 2), afterCommit: {
+                withUnsafeCurrentTask { $0?.cancel() }
+            })
+        }
+        let committed = try await after.value
         XCTAssertEqual(committed.holdings["bitcoin"], 2)
         XCTAssertEqual(try AtomicStore(container: makeFileContainer(at: url)).read(), committed)
+    }
+
+    @MainActor func testRejectsUnrelatedPendingChanges() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("sp03.sqlite")
+        let container = try makeFileContainer(at: url)
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        context.insert(Holding(asset: "pending", units: 99))
+        let store = AtomicStore(context: context)
+        XCTAssertThrowsError(try store.mutate(.create("bitcoin", 2))) {
+            XCTAssertEqual($0 as? StoreError, .pendingChanges)
+        }
+        XCTAssertTrue(context.hasChanges)
+        XCTAssertEqual(try context.fetch(FetchDescriptor<Holding>()).map(\.asset), ["pending"])
+        XCTAssertEqual(try AtomicStore(container: makeFileContainer(at: url)).read(),
+                       CommittedState(holdings: [:], snapshots: []))
+        context.rollback()
     }
 }

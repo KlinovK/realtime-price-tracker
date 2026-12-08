@@ -63,14 +63,19 @@ public enum StoreError: Error, Equatable {
     case injected(InjectedFailure)
     case missingHolding
     case duplicateHolding
+    case pendingChanges
 }
 
 @MainActor
 public final class AtomicStore {
     private let context: ModelContext
 
-    public init(container: ModelContainer) {
-        context = ModelContext(container)
+    public convenience init(container: ModelContainer) {
+        self.init(context: ModelContext(container))
+    }
+
+    init(context: ModelContext) {
+        self.context = context
         context.autosaveEnabled = false
     }
 
@@ -88,10 +93,12 @@ public final class AtomicStore {
     public func mutate(
         _ mutation: Mutation,
         failure: InjectedFailure = .none,
+        beforeCommit: () -> Void = {},
         afterCommit: () -> Void = {}
     ) throws -> CommittedState {
+        guard !context.hasChanges else { throw StoreError.pendingChanges }
         try Task.checkCancellation()
-        var result: CommittedState?
+        var result = try read()
         do {
             try context.transaction {
                 let holdings = try context.fetch(FetchDescriptor<Holding>())
@@ -120,16 +127,16 @@ public final class AtomicStore {
                 }
                 if failure == .afterHolding { throw StoreError.injected(failure) }
                 context.insert(PortfolioSnapshot(mutation: kind, asset: asset, unitsAfter: unitsAfter))
-                if failure == .afterSnapshot { throw StoreError.injected(failure) }
                 result = try read()
-                try context.save()
+                beforeCommit()
+                try Task.checkCancellation()
+                if failure == .afterSnapshot { throw StoreError.injected(failure) }
             }
         } catch {
             context.rollback()
             throw error
         }
         afterCommit()
-        guard let result else { preconditionFailure("Successful transaction produced no result") }
         return result
     }
 }
