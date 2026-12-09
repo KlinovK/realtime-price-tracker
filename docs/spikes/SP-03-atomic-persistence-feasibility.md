@@ -1,6 +1,6 @@
 # SP-03 — Atomic persistence feasibility
 
-Status: **LOCALLY VERIFIED WITH CONDITIONS; separate independent review pending**. Risk: **high** under ED-01-R1 because persistence atomicity and data integrity are high-risk behaviors, despite the task's initial medium label. Baseline: `origin/main` `f115f66523f2b125c83ff0ead42ac8275b3db042` on 2026-12-08. The [experiment](../../experiments/sp-03-atomic-persistence/Package.swift) is outside the production Xcode project. It uses no third-party dependency and does not change application storage.
+Status: **DONE WITH CONDITIONS after separate review, PR #14 integration and successful post-merge CI**. Risk: **high** under ED-01-R1 because persistence atomicity and data integrity are high-risk behaviors, despite the task's initial medium label. Baseline: `origin/main` `f115f66523f2b125c83ff0ead42ac8275b3db042` on 2026-12-08. The [experiment](../../experiments/sp-03-atomic-persistence/Package.swift) is outside the production Xcode project. It uses no third-party dependency and does not change application storage.
 
 ## Hypothesis and boundary
 
