@@ -2,7 +2,7 @@
 
 ## Identity and context
 
-CoinInsight is the approved target for `KlinovK/realtime-price-tracker`. P0 is a useful production-quality native iOS financial app; P1 goals are senior iOS engineering and professional AI-assisted software engineering. Foundational documentation is established; M00 is done under owner-approved ED-02, M01 is in progress with SP-01–03 reviewed and integrated and SP-04 locally verified pending separate review, and M02–M27 are not started. QG-01, QG-02 and QG-05 remain open. The current app is a legacy Favorites/Top 100 tracker.
+CoinInsight is the approved target for `KlinovK/realtime-price-tracker`. P0 is a useful production-quality native iOS financial app; P1 goals are senior iOS engineering and professional AI-assisted software engineering. Foundational documentation is established; M00 is done under owner-approved ED-02, M01 is in progress with SP-01–04 reviewed and integrated, and M02–M27 are not started. QG-01, QG-02 and QG-05 remain open. The current app is a legacy Favorites/Top 100 tracker.
 
 Before substantive implementation, read the relevant parts of [README](README.md), [product requirements](docs/product.md), [architecture](ARCHITECTURE.md), [roadmap](docs/roadmap.md) and [engineering workflow](docs/ai-workflow.md). Product owns behavior; architecture technical invariants; roadmap sequencing/gates; workflow process/DoD; README current setup. Report material contradictions instead of inventing a decision. Provisional numbers and mechanisms are not approved production limits.
 

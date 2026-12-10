@@ -1,6 +1,6 @@
 # SP-04 — Decimal precision and persistence feasibility
 
-Status: **LOCALLY VERIFIED WITH CONDITIONS; separate independent review pending**. Risk: **HIGH** under ED-01-R1 because financial arithmetic and persistence exactness affect financial truth. Baseline: `origin/main` `4b644aec02ed9def69138d8694bfd75ad9d0d67e` on 2026-12-09. The [standalone Swift 6 package](../../experiments/sp-04-decimal-precision/Package.swift) uses synthetic values, has no dependency, and does not enter the production Xcode project or touch application storage. **Verdict: FEASIBILITY PASSED WITH CONDITIONS**, subject to separate review. TG-04 stays OPEN; M03 and M04 are unstarted.
+Status: **DONE WITH CONDITIONS** after separate review, PR #15 integration and successful post-merge CI. Risk: **HIGH** under ED-01-R1 because financial arithmetic and persistence exactness affect financial truth. Baseline: `origin/main` `4b644aec02ed9def69138d8694bfd75ad9d0d67e` on 2026-12-09. The [standalone Swift 6 package](../../experiments/sp-04-decimal-precision/Package.swift) uses synthetic values, has no dependency, and does not enter the production Xcode project or touch application storage. **Verdict: FEASIBILITY PASSED WITH CONDITIONS** after [independent review](SP-04-independent-review.md). TG-04 stays OPEN; M03 and M04 are unstarted.
 
 ## Authoritative contract and candidate bounds
 
@@ -87,4 +87,4 @@ Recommend a canonical, locale-independent decimal string for the M04 prototype s
 | Display rounding | **Further UI/owner decision:** adaptive nonzero-safe labels and locale rules; keep storage unchanged. |
 | Aggregate numeric safety | **Further M03/M04 verification:** bound quote magnitude and portfolio size; check each intermediate, totals, P&L and allocations, including mixed magnitudes. |
 
-TG-04 remains **OPEN** until production allowed-value round trips and migration are proven. M04 must also retain SP-03's actual-save-failure and recovery obligations. QG-01 and TG-03 remain OPEN. Separate review must inspect the native Decimal failure and the proposed string boundary before any production policy or PR merge.
+TG-04 remains **OPEN** until production allowed-value round trips and migration are proven. M04 must also retain SP-03's actual-save-failure and recovery obligations. QG-01 and TG-03 remain OPEN. Separate review inspected the native Decimal failure and string candidate; no production policy or schema was approved.

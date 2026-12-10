@@ -1,6 +1,6 @@
 # SP-04 — Independent Decimal feasibility review
 
-Separate AI technical review of draft PR #15 on 2026-12-10; **not human GitHub approval**. Risk: HIGH under ED-01-R1. Reviewed baseline `main` `4b644aec02ed9def69138d8694bfd75ad9d0d67e` and implementation commit `83de623d608f8c3c9292919f35f4061d4153af95`. The complete implementation diff contains the standalone package, SP-04 report, and status references only. Production application code, dependencies, persistence configuration and CI are unchanged. Verdict: **FEASIBILITY PASSED WITH CONDITIONS**, subject to PR integration and main CI. No final financial bound, rounding rule or schema is approved.
+Separate AI technical review of PR #15 on 2026-12-10; **not human GitHub approval**. Risk: HIGH under ED-01-R1. Reviewed baseline `main` `4b644aec02ed9def69138d8694bfd75ad9d0d67e` and implementation commit `83de623d608f8c3c9292919f35f4061d4153af95`, followed by review-evidence head `54f24f14d585116d8d2d6b0282c7212b6a1b724e`. The complete implementation diff contains the standalone package, SP-04 report, and status references only. Production application code, dependencies, persistence configuration and CI are unchanged. Verdict: **FEASIBILITY PASSED WITH CONDITIONS**. PR #15 merged as `cd7a489e5ef5ff4fc65e111e1b368d3baf8c9435`; [post-merge CI](https://github.com/KlinovK/realtime-price-tracker/actions/runs/48527025335) passed. No final financial bound, rounding rule or schema is approved.
 
 ## Independent numeric oracle and persistence boundary
 
@@ -29,7 +29,7 @@ The implementation's positive and negative midpoint assertions support the teste
 - The unchanged exact implementation source, canonical toolchain and installed iPhone 18 Pro / iOS 27.2 destination justify reusing `/private/tmp/sp04-ios-final-20261209.xcresult`: re-read summary **5 passed, 0 failed/skipped/warnings**, UDID `FCBBE6AC-CE80-49B6-8141-4F7043477565`. No redundant simulator boot or new runtime/device was needed.
 - `bash experiments/sp-04-decimal-precision/verify_quality.sh`: checksum-verified SwiftLint 0.65.1 and SwiftFormat 0.64.7, zero findings in two Swift files. `git diff origin/main..HEAD --check`: passed.
 - The implementation's `verify_regression.py` contains explicit conditional exits rather than Python `assert`; normal, `python3 -O` and `PYTHONOPTIMIZE=1 python3` all rejected its disposable Double-encoded fixture and confirmed cleanup. A separately authored disposable mutation introduced `Decimal(NSDecimalNumber(decimal: native).doubleValue)` into string encoding; the focused test failed on exact string assertions, without a compilation error, then the fixture was removed. The original PR source remains unchanged.
-- PR CI on implementation head `83de623` passed. It runs the production app workflow; it does not replace the independently run prototype tests. Subsequent review-evidence commit and CI must be checked before merge.
+- PR CI on implementation head `83de623` and review-evidence head `54f24f1` passed. It runs the production app workflow; it does not replace the independently run prototype tests. Post-merge main CI passed.
 
 ## Acceptance reassessment
 
