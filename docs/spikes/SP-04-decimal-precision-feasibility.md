@@ -24,7 +24,7 @@ Hand-derived exact vectors, asserted without Double tolerances:
 | `15.425 ÷ 30.85 × 100` allocation | `50%` | equal |
 | `1e15 × 1e12` | `1e27` | equal, `.noError` |
 
-`NSDecimalAdd`, `NSDecimalSubtract`, `NSDecimalMultiply` and `NSDecimalDivide` expose `NSDecimalNumber.CalculationError`; `NSDecimalRound` uses explicit `.bankers`. The observed status probes were: `1e30 + 1e-18` → `.lossOfPrecision`, dropping the tiny addend; `1e-127 ÷ 100` → `.underflow` and NaN; `1e127 × 10` → `.overflow`; `1 ÷ 0` → `.divideByZero`; and `1 ÷ 3` → a 38-digit repeating-decimal approximation with **`.noError`**. Thus `.noError` does not mean mathematical exactness for division. Plain Decimal operators do not expose these statuses at the call site. For M03, check statuses on each arithmetic operation, reject overflow/underflow/divide-by-zero, explicitly decide whether any loss of precision can be tolerated for that operation, and separately define division/percentage rounding and precision. Do not silently round intermediate money or infer exactness from `.noError`.
+`NSDecimalAdd`, `NSDecimalSubtract`, `NSDecimalMultiply` and `NSDecimalDivide` expose `NSDecimalNumber.CalculationError`; `NSDecimalRound` uses explicit `.bankers`. The observed status probes were: `1e30 + 1e-18` → `.lossOfPrecision`, dropping the tiny addend; `1e-127 ÷ 100` → `.underflow` and NaN; `1e127 × 10` → `.overflow`; `1 ÷ 0` → `.divideByZero`; and `1 ÷ 3` → a 38-digit repeating-decimal approximation with **`.noError`**. The [independent review](SP-04-independent-review.md) additionally found `.noError` on a rounded high-mantissa multiplication of candidate-range operands. Thus `.noError` does not mean mathematical exactness even for multiplication. Plain Decimal operators do not expose these statuses at the call site. For M03, check statuses on each arithmetic operation, reject overflow/underflow/divide-by-zero, independently assess acceptable output precision even when status is `.noError`, and define division/percentage rounding. Do not silently round intermediate money or infer exactness from `.noError`.
 
 Banker's midpoint probes at zero places produced `2.5→2`, `3.5→4`, `-2.5→-2`, `-3.5→-4`. This proves Foundation's tested rounding behavior, not an approved product rounding scale. Display with two fraction digits turns `1e-18` into the string `0` while the stored Decimal remains nonzero. M03/UI must choose an adaptive or less-than presentation that does not falsely label meaningful value as exact zero; no final UI rule is chosen here.
 
@@ -54,8 +54,8 @@ Recommend a canonical, locale-independent decimal string for the M04 prototype s
 | 04 exact construction | CONDITIONAL | Tested canonical candidates; full production type-specific parser remains. |
 | 05 invalid input detection | PASS | Malformed, partial, excess-scale, zero, negative and out-of-range quantity tests. |
 | 06 candidate bounds | CONDITIONAL | Input bounds tested; joint and aggregate limits unapproved. |
-| 07 exact arithmetic | PASS | Hand-derived exact vectors. |
-| 08 arithmetic errors | PASS | Five status classes observed; `.noError` on repeating division limits interpretation. |
+| 07 exact arithmetic | CONDITIONAL | Hand-derived simple vectors pass; independent high-mantissa candidate multiplication rounded silently. |
+| 08 arithmetic errors | CONDITIONAL | Five status classes observed; `.noError` also accompanied inexact division and multiplication. |
 | 09 intermediate precision | PASS | Mixed-magnitude addition loses tiny addend with status. |
 | 10 aggregate safety | CONDITIONAL | `1e27` product, large addition loss and overflow shown; no portfolio-size/quote bound. |
 | 11 explicit rounding | PASS | Positive/negative midpoint probes. |
