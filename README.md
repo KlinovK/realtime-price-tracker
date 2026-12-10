@@ -30,7 +30,7 @@ The current sample setup uses keyless CoinGecko access. Production provider acce
 
 Run `bash scripts/swift-quality.sh check` before building. The script downloads exact SwiftLint 0.65.1 and SwiftFormat 0.64.7 release binaries into a temporary directory, verifies their SHA-256 hashes and versions, then checks project-owned Swift without changing tracked files. It requires `curl`, `unzip`, and `shasum`; no global installation is needed. Run `bash scripts/swift-quality.sh format` to apply the narrowly configured whitespace rules, then run `check` again. CI runs the same check. Upgrade either tool only through a reviewed version, hash, configuration, local and CI verification change. The warning and concurrency-exception policy is in [the engineering workflow](docs/ai-workflow.md#swift-quality-policy).
 
-The baseline contains an XCTest unit-test target and a UI-test target without implemented UI automation. The checked-in [CI workflow](.github/workflows/ci.yml) selects Xcode 27.2 on the `xcode-27` runner and tests on iPhone 18 Pro with iOS 27.2. Check the current PR and post-merge CI runs for applicable verification evidence.
+The baseline contains an XCTest unit-test target and a UI-test target without implemented UI automation. The checked-in [CI workflow](.github/workflows/ci.yml) selects Xcode 27.2 on the `xcode-27` runner and tests on iPhone 18 Pro with iOS 27.2. Under owner-approved ED-03 it runs by manual dispatch for required integration and checkpoints, not automatically on push or pull request. Select the intended branch or ref in GitHub Actions, or run `gh workflow run ci.yml --ref <branch-or-ref>` after manual dispatch is available on the default branch. Confirm the run's commit before using its result. The [engineering workflow](docs/ai-workflow.md#ed-03--local-first-verification-and-checkpoint-ci) defines CI applicability and checkpoint accounting.
 
 Select the canonical Xcode for these commands without changing the system-wide selection. Keep the checked-in `Package.resolved` unchanged; `-onlyUsePackageVersionsFromResolvedFile` prevents automatic selection of different package versions. Use task-specific paths outside the checkout for derived data and result bundles:
 
@@ -50,19 +50,20 @@ xcodebuild build \
   CODE_SIGNING_ALLOWED=NO
 ```
 
-Set `DEVELOPER_DIR` to the installed Xcode 27.2 developer directory if it is elsewhere. Run the shared scheme with the same Xcode:
+Set `DEVELOPER_DIR` to the installed Xcode 27.2 developer directory if it is elsewhere. Run the shared scheme with the same Xcode. First inspect `xcrun simctl list devices booted` and `xcrun simctl list devices available`, then substitute the selected compatible installed simulator's UDID below, as required by [the local resource policy](AGENTS.md#local-xcode-and-simulator-resource-management):
 
 ```bash
 xcodebuild test \
   -project RealTimePriceTracker/RealTimePriceTracker.xcodeproj \
   -scheme RealTimePriceTracker \
   -configuration Debug \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' \
+  -destination 'platform=iOS Simulator,id=<UDID>' \
   -onlyUsePackageVersionsFromResolvedFile \
   -enableCodeCoverage YES \
   -derivedDataPath /private/tmp/coininsight-test-derived \
   -resultBundlePath /private/tmp/coininsight-tests.xcresult \
   -parallel-testing-enabled NO \
+  -maximum-concurrent-test-simulator-destinations 1 \
   -quiet \
   CODE_SIGNING_ALLOWED=NO
 python3 scripts/coverage-report.py \
@@ -73,7 +74,7 @@ python3 scripts/coverage-report.py \
 
 The coverage command reports production executable lines by file and current component. Its scope, measured baseline and threshold policy are in [the engineering workflow](docs/ai-workflow.md#coverage-measurement).
 
-Upgrade the canonical Xcode, SDK, or simulator only through a reviewed change that verifies the new versions, preserves the deployment target and resolved dependencies, and passes local, PR, and post-merge tests.
+Upgrade the canonical Xcode, SDK, or simulator only through a reviewed change that verifies the new versions, preserves the deployment target and resolved dependencies, and passes required local and remote tests at the applicable integration and post-merge checkpoints.
 
 ## Status and limits
 
