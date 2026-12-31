@@ -328,11 +328,11 @@ TG-09 has M04 mechanism fixtures, M16 cutover/authorized-retirement evidence if 
 
 ## Quality gates QG-01–05
 
-All are **OPEN** and activate with their named milestones. ED-01-R1 makes GitHub protection optional; QG-01 remains open until the risk-based workflow has applicable verification.
+All are **OPEN** and activate with their named milestones. ED-01-R1 makes GitHub protection optional; owner-approved ED-03 replaces automatic PR/main CI with the [local-first and checkpoint CI policy](ai-workflow.md#ed-03--local-first-verification-and-checkpoint-ci). QG-01 remains open until the risk-based workflow has applicable verification.
 
 | Gate | Activation and verification | Reopen condition | Status |
 | --- | --- | --- | --- |
-| QG-01 Risk-Based Integration, M00 | Verify ED-01-R1 on representative work: low-risk direct integration only after applicable checks; medium-risk branch/PR when justified; high-risk independent review, PR and successful applicable CI before merge. Check authorization scope, user-change preservation, no force push/history rewrite/check bypass, and post-merge verification. GitHub protection is optional; repository administration still needs explicit authorization. | Missing applicable test or CI evidence, skipped high-risk review, unauthorized operation, user-change loss, failed-check bypass or workflow drift. | OPEN |
+| QG-01 Risk-Based Integration, M00 | Verify ED-01-R1 with ED-03 CI applicability on representative work: low-risk direct integration only after applicable checks; medium-risk branch/PR when justified; high-risk independent review and PR, with required CI passing before integration or checkpoint acceptance. Check authorization scope, CI state and exact commit, user-change preservation, no force push/history rewrite/check bypass, and applicable post-merge verification. GitHub protection is optional; repository administration still needs explicit authorization. | Missing applicable test or required CI evidence, skipped high-risk review, unauthorized operation, user-change loss, failed-check bypass or workflow drift. | OPEN |
 | QG-02 Coverage Pipeline, M00–02 | Generate reproducible per-module/overall project-owned coverage, reviewed exclusions and progressive approved thresholds with regression check. Evidence: report and deliberately failing threshold test. | Broken extraction, misleading exclusions, threshold not enforced, toolchain change. | OPEN |
 | QG-03 Accessibility & Localization, M09–20 | Basic Accessibility and English-first String Catalog/locale checks enter with features; manual device/assistive-tech report and UI/resource tests close gate. | Missing essential chart alternative, clipped critical value, unlabeled state, resource/locale regression. | OPEN |
 | QG-04 Privacy & Release Compliance, M05–22 | Threat model, provider terms, file/backup protection, secret/dependency review, privacy manifest/disclosure and static AI Demo Mode suitability record. | Provider terms, data flow, dependency, release territory or App Review requirement changes. | OPEN |
@@ -340,7 +340,7 @@ All are **OPEN** and activate with their named milestones. ED-01-R1 makes GitHub
 
 ### ED-02 — Staged Engineering Foundation Acceptance
 
-The owner explicitly approved ED-02 for M00-07 after M00-06 identified unresolved gate timing. A milestone may be DONE when its own approved completion requirements are verified and remaining gate requirements are assigned to later work. An open gate is never treated as passed; each gate retains the acceptance text above and must pass before its actual dependent checkpoint or release. M00's essential foundation is complete, while QG-01, QG-02 and QG-05 stay OPEN.
+The owner explicitly approved ED-02 for M00-07 after M00-06 identified unresolved gate timing. ED-03 supersedes any ED-02 implication that every intermediate push, PR or review must run remote CI; its required milestone and checkpoint CI still must pass before acceptance. A milestone may be DONE when its own approved completion requirements are verified and remaining gate requirements are assigned to later work. An open gate is never treated as passed; each gate retains the acceptance text above and must pass before its actual dependent checkpoint or release. M00's essential foundation is complete, while QG-01, QG-02 and QG-05 stay OPEN.
 
 | Preserved obligation | Assigned resolution point |
 | --- | --- |
@@ -357,7 +357,7 @@ The approved numeric targets in the [engineering workflow](ai-workflow.md#covera
 
 ## Product checkpoints CP-01–05
 
-All are **NOT COMPLETE**. A material change invalidates only affected checkpoint evidence; reverify it before relying on that checkpoint. Do not invent a separate REOPENED checkpoint status.
+All are **NOT COMPLETE**. Each checkpoint requires a successful remote CI run covering accumulated applicable changes, recorded with its exact commit, before acceptance under ED-03. A material change invalidates only affected checkpoint evidence; reverify it before relying on that checkpoint. Do not invent a separate REOPENED checkpoint status.
 
 | Checkpoint | Scope | Evidence | Status |
 | --- | --- | --- | --- |
