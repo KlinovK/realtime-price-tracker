@@ -1,0 +1,33 @@
+{
+  "baseline_commit": "4ccdc89deb5594ef3678d1d1440a16894d5e7a73",
+  "baseline_tree": "d41e5d7b8b994f207c91d20a615ce369af7d7037",
+  "comparisons": {
+    "candidate_preparation_before_matches_review_after": true,
+    "candidate_review_before_matches_review_after": true,
+    "desktop_preparation_before_matches_review_after": true,
+    "desktop_review_before_matches_review_after": true
+  },
+  "review": "SP-05-01-RV01",
+  "reviewed_candidate_files": {
+    "docs/spikes/SP-05-01-actor-isolation-feasibility.md": {
+      "mode": "0o644",
+      "sha256": "b988e18b20bef192896178063387ad818f2fe1d4441a4622af50f13f50d40c82",
+      "type": "file"
+    },
+    "experiments/sp-05-actor-isolation/Package.swift": {
+      "mode": "0o644",
+      "sha256": "1287c9305090a4a35516fbdc702ef96d747508970558d7fc9d51b70151ba246d",
+      "type": "file"
+    },
+    "experiments/sp-05-actor-isolation/Sources/CoinInsightSP05/CalculationStore.swift": {
+      "mode": "0o644",
+      "sha256": "6b4d7e4b2816520888d79ae0f01d3d82eb43f679fa39647b4715c41055da3ac5",
+      "type": "file"
+    },
+    "experiments/sp-05-actor-isolation/Tests/CoinInsightSP05Tests/CalculationStoreTests.swift": {
+      "mode": "0o644",
+      "sha256": "e24c731b310a705642ee6407ebdf933287b4668bf1a6347eb9898aa43f0174b4",
+      "type": "file"
+    }
+  }
+}

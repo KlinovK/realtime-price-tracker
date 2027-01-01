@@ -1,0 +1,11 @@
+0.65.1
+0.64.7
+Linting Swift files at paths experiments/sp-05-actor-isolation/Package.swift, experiments/sp-05-actor-isolation/Sources, experiments/sp-05-actor-isolation/Tests
+Linting 'Package.swift' (1/3)
+Linting 'CalculationStore.swift' (2/3)
+Linting 'CalculationStoreTests.swift' (3/3)
+Done linting! Found 0 violations, 0 serious in 3 files.
+Running SwiftFormat...
+(lint mode - no files will be changed.)
+SwiftFormat completed in 0.01s.
+0/3 files require formatting.

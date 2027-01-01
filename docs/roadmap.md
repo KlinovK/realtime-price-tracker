@@ -1,6 +1,6 @@
 # CoinInsight roadmap
 
-This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Owner-approved ED-02 stages engineering foundation acceptance while preserving open gate obligations. M00 is done, M01 is in progress with SP-01–04 reviewed and integrated, and M02–M27 are not started. M00–M27: 1/28 complete; spikes: 4/6 reviewed and integrated; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation is claimed.
+This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Owner-approved ED-02 stages engineering foundation acceptance while preserving open gate obligations. M00 is done, M01 is in progress with SP-01–04 reviewed and integrated and SP-05 reviewed with conditions pending integration. M02–M27 are not started. M00–M27: 1/28 complete; spikes: 4/6 reviewed and integrated; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation is claimed.
 
 ## Development strategy (DS-01–03)
 
@@ -24,7 +24,7 @@ M00 is **DONE**; M01 is **IN PROGRESS**; M02–M27 are **NOT STARTED**. The appr
 
 ### M01 — Architecture Feasibility
 
-- **Priority:** P0. **Status:** IN PROGRESS; SP-01–04 reviewed and integrated, SP-05–06 unexecuted.
+- **Priority:** P0. **Status:** IN PROGRESS; SP-01–04 reviewed and integrated, SP-05 reviewed with conditions and pending integration, SP-06 unexecuted.
 - **Objective and scope:** Run bounded SP-01–06, record pass/fail and implications. Excludes production feature implementation. Deliver architecture feasibility record.
 - **Deliverable and acceptance:** Record bounded SP-01–06 pass/fail evidence and implications; do not mistake prototypes for production acceptance.
 - **Dependencies and required evidence:** M00 DONE under ED-02 and its essential CI path; TG-01, TG-03/04 early, TG-05 early, TG-06 early. Evidence is compiling experiments, controlled store tests and documented provider contracts—not production acceptance.
@@ -269,7 +269,7 @@ The critical financial path is M03 → M04 → M12 → M13 → M14. M11 market D
 
 ## Technical spikes SP-01–06
 
-SP-01–04 are **DONE** after separate technical reviews, integration and successful post-merge CI; SP-03 retains the actual save-failure limitation for M04, and SP-04 retains conditional numeric and storage obligations for M03/M04. SP-05–06 are **PLANNED and unexecuted**. A failed hypothesis blocks dependent production assumptions and requires a scoped decision, not an automatic fallback.
+SP-01–04 are **DONE** after separate technical reviews, integration and successful post-merge CI; SP-03 retains the actual save-failure limitation for M04, and SP-04 retains conditional numeric and storage obligations for M03/M04. SP-05 is **REVIEWED WITH CONDITIONS** and pending integration. SP-06 is **PLANNED and unexecuted**. A failed hypothesis blocks dependent production assumptions and requires a scoped decision, not an automatic fallback.
 
 ### SP-01 — TCA compatibility
 
@@ -299,7 +299,7 @@ SP-01–04 are **DONE** after separate technical reviews, integration and succes
 
 - **Hypothesis and scope:** Controlled concurrent quote/holding reads and writes yield coherent financial input and reject obsolete publications.
 - **Measurable acceptance and required evidence:** Deterministic suspension/revision tests. Early M01, production proof M04/TG-05.
-- **Dependent decision:** actor isolation and M04/TG-05. **Status:** PLANNED; no result. **Failure handling:** mark blocked, preserve the approved scope and return the failed assumption for explicit review.
+- **Dependent decision:** actor isolation and M04/TG-05. **Status:** REVIEWED WITH CONDITIONS, pending integration. The [experiment](spikes/SP-05-01-actor-isolation-feasibility.md) demonstrated coherent in-memory inputs and obsolete-result rejection. The [independent review](spikes/SP-05-independent-review.md) retains M04 revision provenance and M04/M12/M13 publication proof. TG-05 stays OPEN. **Failure handling:** mark blocked, preserve the approved scope and return the failed assumption for explicit review.
 
 ### SP-06 — provider access
 

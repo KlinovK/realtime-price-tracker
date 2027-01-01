@@ -1,0 +1,19 @@
+Test Suite 'All tests' started at 2027-01-01 11:59:48.010.
+Test Suite 'CoinInsightSP05Tests.xctest' started at 2027-01-01 11:59:48.012.
+Test Suite 'CalculationStoreTests' started at 2027-01-01 11:59:48.012.
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testCancelledCalculationDoesNotPublishEvenAtCurrentRevision]' started.
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testCancelledCalculationDoesNotPublishEvenAtCurrentRevision]' passed (0.001 seconds).
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testHoldingCommitRejectsOldSnapshotAndAllowsFreshRetry]' started.
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testHoldingCommitRejectsOldSnapshotAndAllowsFreshRetry]' passed (0.000 seconds).
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testQuoteCommitsRejectCompletedResultEvenWhenPriceReturnsToOriginal]' started.
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testQuoteCommitsRejectCompletedResultEvenWhenPriceReturnsToOriginal]' passed (0.000 seconds).
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testSameRevisionPublishesAcrossSuspensionWithMissingPriceExplicit]' started.
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testSameRevisionPublishesAcrossSuspensionWithMissingPriceExplicit]' passed (0.000 seconds).
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testSplitReadCanMixRevisionsInsideOneActor]' started.
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testSplitReadCanMixRevisionsInsideOneActor]' passed (0.000 seconds).
+Test Suite 'CalculationStoreTests' passed at 2027-01-01 11:59:48.014.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'CoinInsightSP05Tests.xctest' passed at 2027-01-01 11:59:48.014.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'All tests' passed at 2027-01-01 11:59:48.014.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
