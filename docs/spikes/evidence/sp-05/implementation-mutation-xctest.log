@@ -1,0 +1,17 @@
+Test Suite 'Selected tests' started at 2026-12-31 16:36:25.893.
+Test Suite 'CoinInsightSP05Tests.xctest' started at 2026-12-31 16:36:25.894.
+Test Suite 'CalculationStoreTests' started at 2026-12-31 16:36:25.894.
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testHoldingCommitRejectsOldSnapshotAndAllowsFreshRetry]' started.
+experiments/sp-05-actor-isolation/Tests/CoinInsightSP05Tests/CalculationStoreTests.swift:47: error: -[CoinInsightSP05Tests.CalculationStoreTests testHoldingCommitRejectsOldSnapshotAndAllowsFreshRetry] : XCTAssertEqual failed: ("published") is not equal to ("obsolete(calculated: 1, current: 2)")
+experiments/sp-05-actor-isolation/Tests/CoinInsightSP05Tests/CalculationStoreTests.swift:48: error: -[CoinInsightSP05Tests.CalculationStoreTests testHoldingCommitRejectsOldSnapshotAndAllowsFreshRetry] : XCTAssertEqual failed: ("Optional(CoinInsightSP05.Valuation(revision: 1, valuesInUSDT: [CoinInsightSP05.AssetID.bitcoin: 20], missingPrices: Set([])))") is not equal to ("Optional(CoinInsightSP05.Valuation(revision: 0, valuesInUSDT: [CoinInsightSP05.AssetID.bitcoin: 10], missingPrices: Set([])))")
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testHoldingCommitRejectsOldSnapshotAndAllowsFreshRetry]' failed (0.048 seconds).
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testQuoteCommitsRejectCompletedResultEvenWhenPriceReturnsToOriginal]' started.
+experiments/sp-05-actor-isolation/Tests/CoinInsightSP05Tests/CalculationStoreTests.swift:81: error: -[CoinInsightSP05Tests.CalculationStoreTests testQuoteCommitsRejectCompletedResultEvenWhenPriceReturnsToOriginal] : XCTAssertEqual failed: ("published") is not equal to ("obsolete(calculated: 0, current: 2)")
+experiments/sp-05-actor-isolation/Tests/CoinInsightSP05Tests/CalculationStoreTests.swift:82: error: -[CoinInsightSP05Tests.CalculationStoreTests testQuoteCommitsRejectCompletedResultEvenWhenPriceReturnsToOriginal] : XCTAssertNil failed: "Valuation(revision: 0, valuesInUSDT: [CoinInsightSP05.AssetID.bitcoin: 20], missingPrices: Set([]))"
+Test Case '-[CoinInsightSP05Tests.CalculationStoreTests testQuoteCommitsRejectCompletedResultEvenWhenPriceReturnsToOriginal]' failed (0.001 seconds).
+Test Suite 'CalculationStoreTests' failed at 2026-12-31 16:36:25.943.
+	 Executed 2 tests, with 4 failures (0 unexpected) in 0.049 (0.049) seconds
+Test Suite 'CoinInsightSP05Tests.xctest' failed at 2026-12-31 16:36:25.943.
+	 Executed 2 tests, with 4 failures (0 unexpected) in 0.049 (0.049) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 16:36:25.943.
+	 Executed 2 tests, with 4 failures (0 unexpected) in 0.049 (0.050) seconds

@@ -1,0 +1,12 @@
+--- a/Sources/CoinInsightSP05/CalculationStore.swift
++++ b/Sources/CoinInsightSP05/CalculationStore.swift
+@@ -60,9 +60,6 @@
+ 
+     func publish(_ result: Valuation) -> Publication {
+         guard !Task.isCancelled else { return .cancelled }
+-        guard result.revision == current.revision else {
+-            return .obsolete(calculated: result.revision, current: current.revision)
+-        }
+         lastPublished = result
+         return .published
+     }
