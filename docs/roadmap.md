@@ -1,6 +1,6 @@
 # CoinInsight roadmap
 
-This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Owner-approved ED-02 stages engineering foundation acceptance while preserving open gate obligations. M00 is done, M01 is in progress with SP-01–04 reviewed and integrated and SP-05 reviewed with conditions pending integration. M02–M27 are not started. M00–M27: 1/28 complete; spikes: 4/6 reviewed and integrated; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation is claimed.
+This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Owner-approved ED-02 stages engineering foundation acceptance while preserving open gate obligations. M00 is done, M01 is in progress with SP-01–04 reviewed and integrated and SP-05 integrated with conditions in PR #18. M02–M27 are not started. M00–M27: 1/28 complete; spikes: 5/6 reviewed and integrated; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation is claimed.
 
 ## Development strategy (DS-01–03)
 
@@ -24,7 +24,7 @@ M00 is **DONE**; M01 is **IN PROGRESS**; M02–M27 are **NOT STARTED**. The appr
 
 ### M01 — Architecture Feasibility
 
-- **Priority:** P0. **Status:** IN PROGRESS; SP-01–04 reviewed and integrated, SP-05 reviewed with conditions and pending integration, SP-06 unexecuted.
+- **Priority:** P0. **Status:** IN PROGRESS; SP-01–04 reviewed and integrated, SP-05 integrated with conditions in PR #18, SP-06 independently reviewed with conditions, pending integration.
 - **Objective and scope:** Run bounded SP-01–06, record pass/fail and implications. Excludes production feature implementation. Deliver architecture feasibility record.
 - **Deliverable and acceptance:** Record bounded SP-01–06 pass/fail evidence and implications; do not mistake prototypes for production acceptance.
 - **Dependencies and required evidence:** M00 DONE under ED-02 and its essential CI path; TG-01, TG-03/04 early, TG-05 early, TG-06 early. Evidence is compiling experiments, controlled store tests and documented provider contracts—not production acceptance.
@@ -61,6 +61,7 @@ M00 is **DONE**; M01 is **IN PROGRESS**; M02–M27 are **NOT STARTED**. The appr
 - **Deliverable and acceptance:** Deliver verified provider adapters and mapping; contract fixtures cover unsupported assets, failed verification and confirmed delisting.
 - **Dependencies and required evidence:** M02 contracts; M01 provider feasibility. TG-06, QG-04 start. Fixture/controlled contract tests and coverage of unsupported, failed verification and confirmed delisting.
 - **Applicable gates:** TG-06, QG-04. **Checkpoint/release relationship:** CP-02.
+- **Provider-access design:** Reassess supported access options at the [M05 provider-access decision checkpoint](#m05-provider-access-decision-checkpoint).
 
 ### M06 — Coordinated Synchronization
 
@@ -269,7 +270,7 @@ The critical financial path is M03 → M04 → M12 → M13 → M14. M11 market D
 
 ## Technical spikes SP-01–06
 
-SP-01–04 are **DONE** after separate technical reviews, integration and successful post-merge CI; SP-03 retains the actual save-failure limitation for M04, and SP-04 retains conditional numeric and storage obligations for M03/M04. SP-05 is **REVIEWED WITH CONDITIONS** and pending integration. SP-06 is **PLANNED and unexecuted**. A failed hypothesis blocks dependent production assumptions and requires a scoped decision, not an automatic fallback.
+SP-01–04 are **DONE** after separate technical reviews, integration and successful post-merge CI; SP-03 retains the actual save-failure limitation for M04, and SP-04 retains conditional numeric and storage obligations for M03/M04. SP-05 is **DONE WITH CONDITIONS** after PR #18 merged. TG-05 remains OPEN. SP-06 is **REVIEWED WITH CONDITIONS**, pending integration. A failed hypothesis blocks dependent production assumptions and requires a scoped decision, not an automatic fallback.
 
 ### SP-01 — TCA compatibility
 
@@ -299,13 +300,13 @@ SP-01–04 are **DONE** after separate technical reviews, integration and succes
 
 - **Hypothesis and scope:** Controlled concurrent quote/holding reads and writes yield coherent financial input and reject obsolete publications.
 - **Measurable acceptance and required evidence:** Deterministic suspension/revision tests. Early M01, production proof M04/TG-05.
-- **Dependent decision:** actor isolation and M04/TG-05. **Status:** REVIEWED WITH CONDITIONS, pending integration. The [experiment](spikes/SP-05-01-actor-isolation-feasibility.md) demonstrated coherent in-memory inputs and obsolete-result rejection. The [independent review](spikes/SP-05-independent-review.md) retains M04 revision provenance and M04/M12/M13 publication proof. TG-05 stays OPEN. **Failure handling:** mark blocked, preserve the approved scope and return the failed assumption for explicit review.
+- **Dependent decision:** actor isolation and M04/TG-05. **Status:** DONE WITH CONDITIONS after PR #18 merged. The [experiment](spikes/SP-05-01-actor-isolation-feasibility.md) demonstrated coherent in-memory inputs and obsolete-result rejection. The [independent review](spikes/SP-05-independent-review.md) retains M04 revision provenance and M04/M12/M13 publication proof. TG-05 stays OPEN. **Failure handling:** mark blocked, preserve the approved scope and return the failed assumption for explicit review.
 
 ### SP-06 — provider access
 
 - **Hypothesis and scope:** Keyless/approved provider contracts, rate limits, terms and territory behavior can support the V1 scope.
 - **Measurable acceptance and required evidence:** Official contract record and controlled, noncredentialed evidence where authorized. Before M05/TG-06.
-- **Dependent decision:** provider access and M05/TG-06/QG-04. **Status:** PLANNED; no result. **Failure handling:** mark blocked, preserve the approved scope and return the failed assumption for explicit review.
+- **Dependent decision:** provider access and M05/TG-06/QG-04. **Status:** REVIEWED WITH CONDITIONS, pending integration. The [spike report](spikes/SP-06-01-provider-access-feasibility.md) records the current direct keyless production blocker. The [independent assessment](spikes/SP-06-01-RV01-independent-provider-access-review.md) finds technical feasibility with conditions. [RV02](spikes/SP-06-01-RV02-reconstructed-candidate-review.md) accepted the reconstructed candidate with conditions. [Integration record](spikes/SP-06-02-integration-preparation.md). **Failure handling:** mark blocked, preserve the approved scope and return the failed assumption for explicit review.
 
 ## Technical gates TG-01–10
 
@@ -383,6 +384,26 @@ All are **NOT COMPLETE**. Each checkpoint requires a successful remote CI run co
 | F-10 | Non-USDT acquisition price is optional USDT; native USDT has no cost input or P&L. |
 | FR-02 | Material changes invalidate applicable checkpoint evidence until reverified; no new checkpoint status. |
 | FR-03 | BRAND-01 stays P3; App Store identity before M22; optional repo rename separately authorized and not a prerequisite. |
+
+## CoinInsight Backend — Future Extension
+
+**Status: PLANNED / NOT STARTED.** The Owner has identified a future backend direction. SP-06 provides the market-data access context. Backend feasibility, production architecture and implementation require separate assessment and approval. The priorities below apply only within this extension.
+
+| Priority | Candidate capability |
+| --- | --- |
+| P0 | A market-data gateway for secure provider access, server-side API credential management, request aggregation, permitted caching, rate limiting, cost control, availability monitoring, observability and operational diagnostics. |
+| P1 | Optional price alert notifications. |
+| P2 | Optional portfolio cloud synchronization and server-side AI portfolio analysis. |
+
+Price alerts, cloud synchronization and server-side AI analysis each require separate Owner approval, product analysis, privacy assessment and architecture decisions before implementation. This extension adds no V1 requirement for a backend, accounts, cloud synchronization or server-side AI, and creates no prerequisite for M02 or unrelated iOS milestones.
+
+Preserve offline-first iOS behavior and local portfolio functionality without backend connectivity. Preserve the domain and provider boundaries, SwiftData persistence requirements, financial calculation invariants, explicit market-data freshness and availability, and AD-01’s prohibition on embedded production secrets. A future gateway could provide an alternative within the provider access boundary and keep backend implementation details out of the iOS domain. Any abstraction should follow a demonstrated need. [Approved product scope](product.md#vision-and-scope) · [Architecture and AD-01](../ARCHITECTURE.md#supplementary-ad-0106-decisions)
+
+### M05 provider-access decision checkpoint
+
+During M05 provider-access design, compare supported access options and reassess whether production access requires a minimal backend or API gateway. Evaluate provider licensing and redistribution rights, credential security, request budgets and rate limits, caching permissions, operational complexity and cost, availability and failure handling, launch territories, privacy and data minimization, and offline-first compatibility. Backend placement alone grants no provider rights or territory access.
+
+If the assessment identifies a backend as necessary for M05, bring an architecture decision, implementation scope and verification plan to the Owner before starting backend work. Language, framework, database, hosting, deployment model, budget, schedule, security architecture and operational ownership remain future decisions.
 
 ## Provisional parameters
 
