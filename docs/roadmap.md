@@ -61,6 +61,7 @@ M00 is **DONE**; M01 is **IN PROGRESS**; M02–M27 are **NOT STARTED**. The appr
 - **Deliverable and acceptance:** Deliver verified provider adapters and mapping; contract fixtures cover unsupported assets, failed verification and confirmed delisting.
 - **Dependencies and required evidence:** M02 contracts; M01 provider feasibility. TG-06, QG-04 start. Fixture/controlled contract tests and coverage of unsupported, failed verification and confirmed delisting.
 - **Applicable gates:** TG-06, QG-04. **Checkpoint/release relationship:** CP-02.
+- **Provider-access design:** Reassess supported access options at the [M05 provider-access decision checkpoint](#m05-provider-access-decision-checkpoint).
 
 ### M06 — Coordinated Synchronization
 
@@ -383,6 +384,26 @@ All are **NOT COMPLETE**. Each checkpoint requires a successful remote CI run co
 | F-10 | Non-USDT acquisition price is optional USDT; native USDT has no cost input or P&L. |
 | FR-02 | Material changes invalidate applicable checkpoint evidence until reverified; no new checkpoint status. |
 | FR-03 | BRAND-01 stays P3; App Store identity before M22; optional repo rename separately authorized and not a prerequisite. |
+
+## CoinInsight Backend — Future Extension
+
+**Status: PLANNED / NOT STARTED.** The Owner has identified a future backend direction. SP-06 provides the market-data access context. Backend feasibility, production architecture and implementation require separate assessment and approval. The priorities below apply only within this extension.
+
+| Priority | Candidate capability |
+| --- | --- |
+| P0 | A market-data gateway for secure provider access, server-side API credential management, request aggregation, permitted caching, rate limiting, cost control, availability monitoring, observability and operational diagnostics. |
+| P1 | Optional price alert notifications. |
+| P2 | Optional portfolio cloud synchronization and server-side AI portfolio analysis. |
+
+Price alerts, cloud synchronization and server-side AI analysis each require separate Owner approval, product analysis, privacy assessment and architecture decisions before implementation. This extension adds no V1 requirement for a backend, accounts, cloud synchronization or server-side AI, and creates no prerequisite for M02 or unrelated iOS milestones.
+
+Preserve offline-first iOS behavior and local portfolio functionality without backend connectivity. Preserve the domain and provider boundaries, SwiftData persistence requirements, financial calculation invariants, explicit market-data freshness and availability, and AD-01’s prohibition on embedded production secrets. A future gateway could provide an alternative within the provider access boundary and keep backend implementation details out of the iOS domain. Any abstraction should follow a demonstrated need. [Approved product scope](product.md#vision-and-scope) · [Architecture and AD-01](../ARCHITECTURE.md#supplementary-ad-0106-decisions)
+
+### M05 provider-access decision checkpoint
+
+During M05 provider-access design, compare supported access options and reassess whether production access requires a minimal backend or API gateway. Evaluate provider licensing and redistribution rights, credential security, request budgets and rate limits, caching permissions, operational complexity and cost, availability and failure handling, launch territories, privacy and data minimization, and offline-first compatibility. Backend placement alone grants no provider rights or territory access.
+
+If the assessment identifies a backend as necessary for M05, bring an architecture decision, implementation scope and verification plan to the Owner before starting backend work. Language, framework, database, hosting, deployment model, budget, schedule, security architecture and operational ownership remain future decisions.
 
 ## Provisional parameters
 
