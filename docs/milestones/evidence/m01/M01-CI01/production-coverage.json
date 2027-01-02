@@ -1,0 +1,267 @@
+{
+  "productionTarget": "RealTimePriceTracker.app",
+  "overall": {
+    "coveredLines": 2582,
+    "executableLines": 4485,
+    "lineCoveragePercent": 57.57
+  },
+  "components": {
+    "AppLayer": {
+      "coveredLines": 274,
+      "executableLines": 339,
+      "lineCoveragePercent": 80.83
+    },
+    "CoreLayer/Networking": {
+      "coveredLines": 813,
+      "executableLines": 878,
+      "lineCoveragePercent": 92.6
+    },
+    "CoreLayer/Other": {
+      "coveredLines": 181,
+      "executableLines": 188,
+      "lineCoveragePercent": 96.28
+    },
+    "CoreLayer/Persistence": {
+      "coveredLines": 482,
+      "executableLines": 554,
+      "lineCoveragePercent": 87.0
+    },
+    "DesignSystem": {
+      "coveredLines": 18,
+      "executableLines": 166,
+      "lineCoveragePercent": 10.84
+    },
+    "DomainLayer": {
+      "coveredLines": 37,
+      "executableLines": 50,
+      "lineCoveragePercent": 74.0
+    },
+    "FeatureLayer/AssetDetailsFeature": {
+      "coveredLines": 52,
+      "executableLines": 586,
+      "lineCoveragePercent": 8.87
+    },
+    "FeatureLayer/MarketFeature": {
+      "coveredLines": 572,
+      "executableLines": 1057,
+      "lineCoveragePercent": 54.12
+    },
+    "FeatureLayer/TopAssetsFeature": {
+      "coveredLines": 153,
+      "executableLines": 667,
+      "lineCoveragePercent": 22.94
+    }
+  },
+  "files": {
+    "AppLayer/AppReducer.swift": {
+      "coveredLines": 165,
+      "executableLines": 225,
+      "lineCoveragePercent": 73.33
+    },
+    "AppLayer/AppState.swift": {
+      "coveredLines": 5,
+      "executableLines": 5,
+      "lineCoveragePercent": 100.0
+    },
+    "AppLayer/RealTimePriceTrackerApp.swift": {
+      "coveredLines": 50,
+      "executableLines": 52,
+      "lineCoveragePercent": 96.15
+    },
+    "AppLayer/RootView.swift": {
+      "coveredLines": 54,
+      "executableLines": 57,
+      "lineCoveragePercent": 94.74
+    },
+    "CoreLayer/Effect.swift": {
+      "coveredLines": 74,
+      "executableLines": 79,
+      "lineCoveragePercent": 93.67
+    },
+    "CoreLayer/Extensions/Array+Extensions.swift": {
+      "coveredLines": 8,
+      "executableLines": 8,
+      "lineCoveragePercent": 100.0
+    },
+    "CoreLayer/Networking/Services/CoinGecko/CoinGeckoClient.swift": {
+      "coveredLines": 128,
+      "executableLines": 143,
+      "lineCoveragePercent": 89.51
+    },
+    "CoreLayer/Networking/Services/Markets/MarketsService.swift": {
+      "coveredLines": 382,
+      "executableLines": 406,
+      "lineCoveragePercent": 94.09
+    },
+    "CoreLayer/Networking/Services/TopSymbols/TopSymbolsRefresher.swift": {
+      "coveredLines": 86,
+      "executableLines": 91,
+      "lineCoveragePercent": 94.51
+    },
+    "CoreLayer/Networking/Services/TopSymbols/TopSymbolsService.swift": {
+      "coveredLines": 56,
+      "executableLines": 65,
+      "lineCoveragePercent": 86.15
+    },
+    "CoreLayer/Networking/WebSocket/EndpointFactory.swift": {
+      "coveredLines": 20,
+      "executableLines": 20,
+      "lineCoveragePercent": 100.0
+    },
+    "CoreLayer/Networking/WebSocket/WebSocketClient.swift": {
+      "coveredLines": 141,
+      "executableLines": 153,
+      "lineCoveragePercent": 92.16
+    },
+    "CoreLayer/Persistence/CoinGeckoSyncService.swift": {
+      "coveredLines": 14,
+      "executableLines": 25,
+      "lineCoveragePercent": 56.0
+    },
+    "CoreLayer/Persistence/FavoritesRepository.swift": {
+      "coveredLines": 11,
+      "executableLines": 11,
+      "lineCoveragePercent": 100.0
+    },
+    "CoreLayer/Persistence/LivePricesSyncService.swift": {
+      "coveredLines": 177,
+      "executableLines": 179,
+      "lineCoveragePercent": 98.88
+    },
+    "CoreLayer/Persistence/MarketDataModels.swift": {
+      "coveredLines": 28,
+      "executableLines": 31,
+      "lineCoveragePercent": 90.32
+    },
+    "CoreLayer/Persistence/MarketDataRepository.swift": {
+      "coveredLines": 252,
+      "executableLines": 308,
+      "lineCoveragePercent": 81.82
+    },
+    "CoreLayer/Store.swift": {
+      "coveredLines": 99,
+      "executableLines": 101,
+      "lineCoveragePercent": 98.02
+    },
+    "DesignSystem/Components/GlassCard.swift": {
+      "coveredLines": 0,
+      "executableLines": 107,
+      "lineCoveragePercent": 0.0
+    },
+    "DesignSystem/Components/GlowModifier.swift": {
+      "coveredLines": 0,
+      "executableLines": 6,
+      "lineCoveragePercent": 0.0
+    },
+    "DesignSystem/Formatters/MarketValueFormatting.swift": {
+      "coveredLines": 0,
+      "executableLines": 17,
+      "lineCoveragePercent": 0.0
+    },
+    "DesignSystem/Themes/HeatColor.swift": {
+      "coveredLines": 18,
+      "executableLines": 36,
+      "lineCoveragePercent": 50.0
+    },
+    "DomainLayer/BinancePairRegistry.swift": {
+      "coveredLines": 36,
+      "executableLines": 36,
+      "lineCoveragePercent": 100.0
+    },
+    "DomainLayer/CoinMarket.swift": {
+      "coveredLines": 0,
+      "executableLines": 4,
+      "lineCoveragePercent": 0.0
+    },
+    "DomainLayer/CryptoAsset.swift": {
+      "coveredLines": 1,
+      "executableLines": 10,
+      "lineCoveragePercent": 10.0
+    },
+    "FeatureLayer/AssetDetailsFeature/AssetDetailsReducer.swift": {
+      "coveredLines": 51,
+      "executableLines": 66,
+      "lineCoveragePercent": 77.27
+    },
+    "FeatureLayer/AssetDetailsFeature/AssetDetailsState.swift": {
+      "coveredLines": 1,
+      "executableLines": 1,
+      "lineCoveragePercent": 100.0
+    },
+    "FeatureLayer/AssetDetailsFeature/AssetDetailsView.swift": {
+      "coveredLines": 0,
+      "executableLines": 519,
+      "lineCoveragePercent": 0.0
+    },
+    "FeatureLayer/MarketFeature/AssetHeatCell.swift": {
+      "coveredLines": 0,
+      "executableLines": 71,
+      "lineCoveragePercent": 0.0
+    },
+    "FeatureLayer/MarketFeature/AssetHeatCellFormatting.swift": {
+      "coveredLines": 63,
+      "executableLines": 64,
+      "lineCoveragePercent": 98.44
+    },
+    "FeatureLayer/MarketFeature/FavoriteAssetCell.swift": {
+      "coveredLines": 0,
+      "executableLines": 111,
+      "lineCoveragePercent": 0.0
+    },
+    "FeatureLayer/MarketFeature/FavoritePricePresentation.swift": {
+      "coveredLines": 38,
+      "executableLines": 46,
+      "lineCoveragePercent": 82.61
+    },
+    "FeatureLayer/MarketFeature/MarketsReducer.swift": {
+      "coveredLines": 287,
+      "executableLines": 333,
+      "lineCoveragePercent": 86.19
+    },
+    "FeatureLayer/MarketFeature/MarketsState.swift": {
+      "coveredLines": 37,
+      "executableLines": 87,
+      "lineCoveragePercent": 42.53
+    },
+    "FeatureLayer/MarketFeature/MarketsView.swift": {
+      "coveredLines": 147,
+      "executableLines": 345,
+      "lineCoveragePercent": 42.61
+    },
+    "FeatureLayer/TopAssetsFeature/TopAssetRow.swift": {
+      "coveredLines": 0,
+      "executableLines": 117,
+      "lineCoveragePercent": 0.0
+    },
+    "FeatureLayer/TopAssetsFeature/TopAssetsReducer.swift": {
+      "coveredLines": 151,
+      "executableLines": 165,
+      "lineCoveragePercent": 91.52
+    },
+    "FeatureLayer/TopAssetsFeature/TopAssetsState.swift": {
+      "coveredLines": 2,
+      "executableLines": 49,
+      "lineCoveragePercent": 4.08
+    },
+    "FeatureLayer/TopAssetsFeature/TopAssetsView.swift": {
+      "coveredLines": 0,
+      "executableLines": 336,
+      "lineCoveragePercent": 0.0
+    }
+  },
+  "unreportedProductionFiles": [
+    "AppLayer/AppAction.swift",
+    "CoreLayer/Networking/WebSocket/StreamConfiguration.swift",
+    "CoreLayer/Reducer.swift",
+    "DesignSystem/Themes/ThemeBackground.swift",
+    "DomainLayer/BinanceSocketResponse.swift",
+    "DomainLayer/BinanceTicker24h.swift",
+    "DomainLayer/BinanceTickerResponse.swift",
+    "FeatureLayer/AssetDetailsFeature/AssetDetailsAction.swift",
+    "FeatureLayer/MarketFeature/MarketsAction.swift",
+    "FeatureLayer/TopAssetsFeature/TopAssetsAction.swift"
+  ],
+  "excludedTargets": [
+    "RealTimePriceTrackerTests.xctest"
+  ]
+}

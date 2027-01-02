@@ -1,6 +1,6 @@
 # CoinInsight roadmap
 
-This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Owner-approved ED-02 stages engineering foundation acceptance while preserving open gate obligations. M00 is done, M01 is in progress with SP-01–04 reviewed and integrated and SP-05 integrated with conditions in PR #18. M02–M27 are not started. M00–M27: 1/28 complete; spikes: 5/6 reviewed and integrated; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation is claimed.
+This document owns development order, milestones, gates, checkpoints and provisional values. [Product](product.md) owns behavior, [architecture](../ARCHITECTURE.md) technical contracts and [workflow](ai-workflow.md) process. Approval PLAN-8-R1.5 adopted the replacement context; ED-01-R1 later superseded its Git integration policy. Owner-approved ED-02 stages engineering foundation acceptance while preserving open gate obligations. M00 and M01 are done. [M01-ACC01](milestones/M01-ACC01.md) records Owner acceptance for architecture feasibility. All six spikes are reviewed and integrated. M02–M27 are not started. M00–M27: 2/28 complete; spikes: 6/6 reviewed and integrated; technical gates: 0/10 passed; quality gates: 0/5 passed; checkpoints: 0/5 complete. No target implementation is claimed.
 
 ## Development strategy (DS-01–03)
 
@@ -12,7 +12,7 @@ Build foundation first, prove risky assumptions before dependent commitments, us
 
 ## Milestones M00–M27
 
-M00 is **DONE**; M01 is **IN PROGRESS**; M02–M27 are **NOT STARTED**. The approved source combines scope/deliverable/acceptance and dependency/evidence prose; both fields are retained here with named gate/checkpoint references. A stage is not passed by documentation.
+M00 is **DONE**; M01 is **DONE**; M02–M27 are **NOT STARTED**. The approved source combines scope/deliverable/acceptance and dependency/evidence prose; both fields are retained here with named gate/checkpoint references. A stage is not passed by documentation.
 
 ### M00 — Repository Integration & Engineering Toolchain
 
@@ -24,7 +24,7 @@ M00 is **DONE**; M01 is **IN PROGRESS**; M02–M27 are **NOT STARTED**. The appr
 
 ### M01 — Architecture Feasibility
 
-- **Priority:** P0. **Status:** IN PROGRESS; SP-01–04 reviewed and integrated, SP-05 integrated with conditions in PR #18, SP-06 independently reviewed with conditions, pending integration.
+- **Priority:** P0. **Status:** DONE at architecture feasibility scope under [M01-ACC01](milestones/M01-ACC01.md). SP-01–06 are reviewed and integrated. SP-05 and SP-06 are DONE WITH CONDITIONS after PRs #18 and #19 respectively.
 - **Objective and scope:** Run bounded SP-01–06, record pass/fail and implications. Excludes production feature implementation. Deliver architecture feasibility record.
 - **Deliverable and acceptance:** Record bounded SP-01–06 pass/fail evidence and implications; do not mistake prototypes for production acceptance.
 - **Dependencies and required evidence:** M00 DONE under ED-02 and its essential CI path; TG-01, TG-03/04 early, TG-05 early, TG-06 early. Evidence is compiling experiments, controlled store tests and documented provider contracts—not production acceptance.
@@ -35,7 +35,7 @@ M00 is **DONE**; M01 is **IN PROGRESS**; M02–M27 are **NOT STARTED**. The appr
 - **Priority:** P0. **Status:** NOT STARTED.
 - **Objective and scope:** Establish compiling local graph and one end-to-end walking skeleton through SwiftUI → TCA → application service → repository contract → SwiftData → Sendable domain data → TCA → SwiftUI. Preserve the working app during migration. Excludes full financial schema and wholesale feature rewrite.
 - **Deliverable and acceptance:** Compile the walking skeleton; pass representative TestStore and repository integration tests plus green CI and early device smoke.
-- **Dependencies and required evidence:** M01 TG-01 feasibility and SP-02; TG-02, M02-stage QG-02 coverage scope/initial enforcement and initial TG-10 device smoke. M02 produces CP-01 evidence; CP-01 is not an M02 entry prerequisite. Evidence: compile, representative TestStore, integration test and green CI.
+- **Entry dependencies:** M01 acceptance, including TG-01 feasibility and SP-02. **Evidence produced in M02:** TG-01/02 production architecture evidence, M02-stage QG-02 coverage scope and initial enforcement, QG-05 architecture evidence, initial TG-10 device smoke, a compiling walking skeleton, representative TestStore and repository integration tests, and green CI. M02 supplies evidence toward CP-01.
 - **Applicable gates:** TG-01, TG-02, QG-02, QG-05 and TG-10 at their applicable stages. **Checkpoint/release relationship:** CP-01.
 
 ### M03 — Financial Domain Foundation
@@ -270,7 +270,7 @@ The critical financial path is M03 → M04 → M12 → M13 → M14. M11 market D
 
 ## Technical spikes SP-01–06
 
-SP-01–04 are **DONE** after separate technical reviews, integration and successful post-merge CI; SP-03 retains the actual save-failure limitation for M04, and SP-04 retains conditional numeric and storage obligations for M03/M04. SP-05 is **DONE WITH CONDITIONS** after PR #18 merged. TG-05 remains OPEN. SP-06 is **REVIEWED WITH CONDITIONS**, pending integration. A failed hypothesis blocks dependent production assumptions and requires a scoped decision, not an automatic fallback.
+SP-01 and SP-02 are **DONE**. SP-03 and SP-04 are **DONE WITH CONDITIONS**. All four had separate technical reviews, integration and successful post-merge CI. SP-03 retains the actual save-failure limitation for M04. SP-04 retains numeric and storage obligations for M03/M04. SP-05 and SP-06 are **DONE WITH CONDITIONS** after PRs #18 and #19 respectively. TG-05 remains OPEN. A failed hypothesis blocks dependent production assumptions and requires a scoped decision, not an automatic fallback.
 
 ### SP-01 — TCA compatibility
 
@@ -306,7 +306,7 @@ SP-01–04 are **DONE** after separate technical reviews, integration and succes
 
 - **Hypothesis and scope:** Keyless/approved provider contracts, rate limits, terms and territory behavior can support the V1 scope.
 - **Measurable acceptance and required evidence:** Official contract record and controlled, noncredentialed evidence where authorized. Before M05/TG-06.
-- **Dependent decision:** provider access and M05/TG-06/QG-04. **Status:** REVIEWED WITH CONDITIONS, pending integration. The [spike report](spikes/SP-06-01-provider-access-feasibility.md) records the current direct keyless production blocker. The [independent assessment](spikes/SP-06-01-RV01-independent-provider-access-review.md) finds technical feasibility with conditions. [RV02](spikes/SP-06-01-RV02-reconstructed-candidate-review.md) accepted the reconstructed candidate with conditions. [Integration record](spikes/SP-06-02-integration-preparation.md). **Failure handling:** mark blocked, preserve the approved scope and return the failed assumption for explicit review.
+- **Dependent decision:** provider access and M05/TG-06/QG-04. **Status:** DONE WITH CONDITIONS, integrated in PR #19. The [spike report](spikes/SP-06-01-provider-access-feasibility.md) records the current direct keyless production blocker. The [independent assessment](spikes/SP-06-01-RV01-independent-provider-access-review.md) finds technical feasibility with conditions. [RV02](spikes/SP-06-01-RV02-reconstructed-candidate-review.md) accepted the reconstructed candidate with conditions. [Pre-merge integration record](spikes/SP-06-02-integration-preparation.md). **Failure handling:** mark blocked, preserve the approved scope and return the failed assumption for explicit review.
 
 ## Technical gates TG-01–10
 
