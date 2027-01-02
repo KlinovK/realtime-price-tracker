@@ -1,0 +1,339 @@
+{
+  "provenance": "Selected fields from saved Jan 2 RV01 HTTPS responses. WSS fields were transcribed from the retained RV01 report, not a saved frame. No requests were made for REC01.",
+  "rank": {
+    "headers": {
+      "status": "HTTP/2 200",
+      "date": "Sat, 02 Jan 2027 09:16:55 GMT",
+      "cache-control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "cf-cache-status": "HIT"
+    },
+    "count": 100,
+    "distinct_ids": 100,
+    "ranks_in_wire_order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      63,
+      62,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      83,
+      82,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      98,
+      97,
+      99,
+      100
+    ],
+    "rank_position_differences": [
+      {
+        "position": 62,
+        "id": "aster-2",
+        "market_cap_rank": 63
+      },
+      {
+        "position": 63,
+        "id": "memecore",
+        "market_cap_rank": 62
+      },
+      {
+        "position": 82,
+        "id": "starknet",
+        "market_cap_rank": 83
+      },
+      {
+        "position": 83,
+        "id": "magma-finance",
+        "market_cap_rank": 82
+      },
+      {
+        "position": 97,
+        "id": "nexo",
+        "market_cap_rank": 98
+      },
+      {
+        "position": 98,
+        "id": "cosmos",
+        "market_cap_rank": 97
+      }
+    ],
+    "samples": [
+      {
+        "id": "bitcoin",
+        "symbol": "btc",
+        "market_cap_rank": 1,
+        "last_updated": "2027-01-02T09:15:51.000Z"
+      },
+      {
+        "id": "ethereum",
+        "symbol": "eth",
+        "market_cap_rank": 2,
+        "last_updated": "2027-01-02T09:15:51.000Z"
+      },
+      {
+        "id": "tether",
+        "symbol": "usdt",
+        "market_cap_rank": 3,
+        "last_updated": "2027-01-02T09:15:51.000Z"
+      },
+      {
+        "id": "solana",
+        "symbol": "sol",
+        "market_cap_rank": 7,
+        "last_updated": "2027-01-02T09:15:51.000Z"
+      },
+      {
+        "id": "monero",
+        "symbol": "xmr",
+        "market_cap_rank": 14,
+        "last_updated": "2027-01-02T09:15:51.000Z"
+      }
+    ]
+  },
+  "collision": {
+    "headers": {
+      "status": "HTTP/2 200",
+      "date": "Sat, 02 Jan 2027 09:16:56 GMT",
+      "cache-control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "cf-cache-status": "EXPIRED"
+    },
+    "rows": [
+      {
+        "id": "bitcoin",
+        "symbol": "btc",
+        "market_cap_rank": 1
+      },
+      {
+        "id": "mezo-wrapped-btc",
+        "symbol": "btc",
+        "market_cap_rank": null
+      },
+      {
+        "id": "near-intents-bridged-btc",
+        "symbol": "btc",
+        "market_cap_rank": null
+      },
+      {
+        "id": "osmosis-allbtc",
+        "symbol": "btc",
+        "market_cap_rank": null
+      },
+      {
+        "id": "buy-the-cat",
+        "symbol": "btc",
+        "market_cap_rank": 4099
+      }
+    ]
+  },
+  "exchange": {
+    "headers": {
+      "status": "HTTP/2 200",
+      "date": "Sat, 02 Jan 2027 09:16:57 GMT",
+      "x-mbx-used-weight-1m": "20",
+      "cache-control": "no-cache, no-store, must-revalidate"
+    },
+    "symbols": [
+      {
+        "symbol": "BTCUSDT",
+        "status": "TRADING",
+        "isSpotTradingAllowed": true,
+        "baseAsset": "BTC",
+        "quoteAsset": "USDT"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "status": "TRADING",
+        "isSpotTradingAllowed": true,
+        "baseAsset": "ETH",
+        "quoteAsset": "USDT"
+      },
+      {
+        "symbol": "XMRUSDT",
+        "status": "BREAK",
+        "isSpotTradingAllowed": true,
+        "baseAsset": "XMR",
+        "quoteAsset": "USDT"
+      },
+      {
+        "symbol": "SOLUSDT",
+        "status": "TRADING",
+        "isSpotTradingAllowed": true,
+        "baseAsset": "SOL",
+        "quoteAsset": "USDT"
+      }
+    ],
+    "limits": [
+      {
+        "rateLimitType": "REQUEST_WEIGHT",
+        "interval": "MINUTE",
+        "intervalNum": 1,
+        "limit": 6000
+      },
+      {
+        "rateLimitType": "RAW_REQUESTS",
+        "interval": "MINUTE",
+        "intervalNum": 5,
+        "limit": 300000
+      }
+    ]
+  },
+  "price": {
+    "headers": {
+      "status": "HTTP/2 200",
+      "date": "Sat, 02 Jan 2027 09:16:58 GMT",
+      "x-mbx-used-weight-1m": "24",
+      "cache-control": "no-cache, no-store, must-revalidate"
+    },
+    "rows": [
+      {
+        "symbol": "BTCUSDT",
+        "price": "47015.50000000"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "price": "1526.25000000"
+      },
+      {
+        "symbol": "SOLUSDT",
+        "price": "57.61000000"
+      }
+    ]
+  },
+  "stats": {
+    "headers": {
+      "status": "HTTP/2 200",
+      "date": "Sat, 02 Jan 2027 09:16:59 GMT",
+      "x-mbx-used-weight-1m": "26",
+      "cache-control": "no-cache, no-store, must-revalidate"
+    },
+    "symbol": "BTCUSDT",
+    "lastPrice": "47015.49000000",
+    "priceChangePercent": "-4.990",
+    "volume": "20379.35082000",
+    "quoteVolume": "974409446.16948630",
+    "openTime": 1798795019008,
+    "closeTime": 1798881419008
+  },
+  "history": {
+    "headers": {
+      "status": "HTTP/2 200",
+      "date": "Sat, 02 Jan 2027 09:17:00 GMT",
+      "x-mbx-used-weight-1m": "2",
+      "cache-control": "no-cache, no-store, must-revalidate"
+    },
+    "rows": [
+      {
+        "open_ms": 1798876800000,
+        "close_price": "46950.50000000",
+        "close_ms": 1798880399999,
+        "field_count": 12
+      },
+      {
+        "open_ms": 1798880400000,
+        "close_price": "47015.49000000",
+        "close_ms": 1798883999999,
+        "field_count": 12
+      }
+    ]
+  },
+  "wss": {
+    "opened_utc": "2027-01-02T09:17:14.604Z",
+    "received_utc": "2027-01-02T09:17:15.893Z",
+    "deadline_utc": "2027-01-02T09:17:24.640Z",
+    "event": {
+      "e": "trade",
+      "s": "BTCUSDT",
+      "p": "47006.35000000",
+      "E": 1798881435759,
+      "T": 1798881435759
+    },
+    "exit_code": 2,
+    "close_observed": false
+  }
+}
